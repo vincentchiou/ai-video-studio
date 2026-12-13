@@ -49,6 +49,10 @@ description: >-
 12. **確定性音效合成**：若無現成 SFX 檔，透過 Node 腳本合成 16-bit WAV（whoosh / pop / thump / pad）放入 `public/sfx/`，絕不交付完全無聲的動效片。
 13. **9:16 安全區**：直式短影音關鍵文字與主體須落在垂直中央 75% 區域內，避開平台上下遮擋 UI。
 
+### Intel 內顯與輸出編碼
+
+若現有流程已將影格交給 FFmpeg 封裝，可先以 `ffmpeg -nostdin -hide_banner -v error -f lavfi -i testsrc2=size=1920x1080:rate=30 -frames:v 12 -c:v h264_qsv -preset medium -global_quality 20 -pix_fmt nv12 -f null -` 試編碼。成功就用相同的 QSV 參數輸出 H.264，失敗則用 `libx264`。Remotion 或 Manim 已直接輸出符合規格的 MP4 時，直接使用該檔。Quick Sync 的加速範圍是 FFmpeg 的 H.264 編碼。
+
 ### 強制視覺驗收迴圈 (Verify Loop)
 每次渲染後**必須**擷取關鍵幀實際檢視，確認無文字溢位、無未 clamp 殘影、無間距錯誤（避免用 `em` 造成父層字級污染，改用 `px`）：
 ```bash
