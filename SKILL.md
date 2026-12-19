@@ -37,7 +37,7 @@ description: >-
 3. **全面錯峰（Stagger）**：列表、單字、卡片進場間隔 3–6 frames，禁止所有元素同時彈出。
 4. **退場比進場快**：退場約 10 frames，進場約 20 frames；畫面中任何元素停留 >2 秒須有呼吸微動（sin-wave）。
 5. **五層視覺堆疊（由底至頂）**：`背景 Mesh 漸層` ➔ `靜態圖(Ken Burns) / 影片(<OffthreadVideo>)` ➔ `幾何圖形與動態字卡` ➔ `調色盤(Grade)` ➔ `微粒雜訊與暗角(Grain + Vignette)`。
-6. **🚫 嚴禁原講義截圖直接放大（Nano Banana 原創重繪鐵律）**：製作簡報／講義改編之 Remotion 影片時，**禁止直接將原 PDF 講義截圖做放大或 Ken Burns 當作主畫面**。必須依據每幕內容與版面結構，呼叫 `image-generator`（Nano Banana）重新繪製**無文字、無浮水印之專屬概念插畫**，再由 Remotion 疊加清晰繁體中文字卡與 HUD 動效（若生圖 API 遇 429/503 容量上限，須保留已產出插畫並告知使用者，或改用純程式 SVG/Canvas 動效繪製）。
+6. **🚫 禁止直接放大原講義截圖**：製作講義改編影片時，依每幕內容使用 `image_gen.imagegen` 工具產生無文字、無浮水印的原創概念插畫。若需沿用本機素材，將參考圖路徑傳入 `referenced_image_paths`；若參考圖只有對話附圖，使用 `num_last_images_to_include`。再由 Remotion 疊加精確繁體中文字卡與 HUD 動效。此生圖工具不依賴本機顯示卡。若 ImageGen 工具失敗，回報狀況並與使用者確認後續處理，不自動改用本機生成模型。
 7. **🎙️ 自然解說語音旁白規範（台灣口音優先＋多引擎支援）**：影片預設須搭配自然流暢之解說旁白，詳見 [taiwan-tts-guide.md](references/taiwan-tts-guide.md)。
    - **台灣口音／中英夾雜首選**：優先選用 **BreezyVoice**（聯發創新基地，支援注音消歧）、**BlueMagpie-TTS**（OpenFormosa 48kHz 原生中英夾雜），或 **F5-TTS**（5–10 秒零樣本聲音克隆）。
    - **純 CPU 快速備援**：若無獨立顯卡且需快速大量出片，可採用本機 **Kokoro-82M**（`kokoro-onnx` + `misaki[zh]` `version="1.0"`；嚴禁 `1.1` 導致漏字，英文縮寫轉為順口中文音譯如 `PR` ➔ `皮阿`）。
