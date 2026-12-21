@@ -6,7 +6,7 @@ AI 影片動畫全能生成工作坊（Unified Programmatic & Motion Video Studi
 
 ## 核心特色
 - **強制前置詢問閘門**：啟動時先確認影片路線（Remotion / Manim / 雙引擎 / 導流）、畫幅（16:9 / 9:16）與協作模式。
-- **路線 A（Remotion 電影級動效）**：五層視覺堆疊、12 項動畫原則、Spring 物理、Nano Banana 原創無字插畫重繪鐵律、Intel QSV 硬體編碼偵測與強制 `still` 關鍵幀驗收。
+- **路線 A（Remotion 電影級動效）**：五層視覺堆疊、12 項動畫原則、Spring 物理、ImageGen 原創無字插畫與繁中字卡疊加、Intel QSV 硬體編碼偵測與強制 `still` 關鍵幀驗收。
 - **路線 B（Manim 數理架構動畫）**：Scene Graph 多幕架構、`MovingCameraScene` 運鏡、沙盒安全檢查與最多 3 輪自動偵錯修復迴圈。
 - **路線 C（Manim + Remotion 雙引擎短影音）**：Manim 核心原理動畫 + Remotion 爆款動態字幕（9:16 中央 75% 安全區）、合成音效與台灣繁中自然旁白。
 - **台灣繁體中文自然語音（TTS）**：支援 BreezyVoice、BlueMagpie-TTS、F5-TTS 與 Kokoro-82M（詳見 [references/taiwan-tts-guide.md](references/taiwan-tts-guide.md)）。
